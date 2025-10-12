@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css"/>
+</head>
+<body>
+<header>
+    <h1>Graph Algorithm Visualization</h1>
+</header>
+
+<main>
+    <section class="controls">
+        <h2>Controls</h2>
+        <form>
+            <label>
+                Algorithm
+                <select name="algorithm">
+                    <option value="bfs">Breadth-First Search</option>
+                    <option value="dfs">Depth-First Search</option>
+                    <option value="dijkstra">Dijkstra&apos;s Shortest Path</option>
+                    <option value="astar">A* Pathfinding</option>
+                </select>
+            </label>
+
+            <label>
+                Input Graph (JSON)
+                <textarea name="graph-data" rows="6" placeholder='{"nodes":[],"edges":[]}'></textarea>
+            </label>
+
+            <div>
+                <button type="button" name="randomize">Generate Random Graph</button>
+            </div>
+
+            <div>
+                <button type="submit">Run Visualization</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="graph">
+        <h2>Graph View</h2>
+        <div id="map" style="width: 100%; height: 100%"></div>
+        <script>
+        const map = new maplibregl.Map({
+            style: 'https://tiles.openfreemap.org/styles/liberty',
+            center: [-100, 40],
+            zoom: 3,
+            container: 'map',
+        })
+        
+        let currentPosition = [-100, 40]
+        function success(position) {
+            currentPosition[0] = position.coords.latitude;
+            currentPosition[1] = position.coords.longitude;
+        }
+        function error(err) {
+            console.warn(`ERROR(${err.code}): ${err.message}`);
+        }
+        navigator.geolocation.getCurrentPosition(success, error);
+        if (currentPosition != [-100,40]) {
+            map.flyTo({ center: currentPosition, zoom: 5 });
+        }
+        </script>
+    </section>
+
+    <section class="details">
+        <h2>Details</h2>
+        <div class="content">
+            <p>Step-by-step algorithm output appears here. Add DOM elements dynamically to display traversal order, visited nodes, or metrics.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Built for experimenting with graph algorithms and visualizations.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
